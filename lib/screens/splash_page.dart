@@ -4,7 +4,6 @@ import 'package:video_player/video_player.dart';
 import '../services/settings_service.dart';
 import 'home_page.dart';
 import 'initial_setup_page.dart';
-import 'trial_expired_page.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -55,9 +54,7 @@ class _SplashPageState extends State<SplashPage> {
     final settings = SettingsService();
     final destination = !settings.initialSetupCompleted
         ? const InitialSetupPage()
-        : settings.trialExpired
-            ? const TrialExpiredPage()
-            : const HomePage();
+        : const HomePage();
 
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
